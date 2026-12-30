@@ -1,0 +1,717 @@
+{
+  "name": "Intro",
+  "author": null,
+  "mapper": null,
+  "bpm": 120.0,
+  "start_offset": 5.0,
+  "version": 2,
+  "audio_file": "intro.ogg",
+  "chart": {
+    "events": [
+      [
+        1.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        2.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        3.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        4.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        5.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        6.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        7.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        8.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        9.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        10.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        11.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        12.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        13.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        14.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        15.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        16.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        17.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        18.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        19.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        20.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        21.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        22.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        23.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        24.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        25.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        26.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        27.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        28.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        29.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        30.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        31.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        32.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        33.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        34.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        35.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        36.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        37.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        38.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        39.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        40.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        41.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        42.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        43.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        44.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        45.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        46.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        47.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        48.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        49.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        50.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        51.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        52.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        53.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        54.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        55.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        56.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        57.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        58.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        59.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        60.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        61.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        62.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        63.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        64.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        65.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        66.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        67.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        68.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        69.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        70.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        71.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        72.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        73.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        74.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        75.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        76.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        77.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        78.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        79.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        80.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        81.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        82.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        83.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        84.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        85.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        86.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        87.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        88.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        89.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        90.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        91.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        92.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        93.0,
+        {
+          "direction": "Down",
+          "mode": "Regular"
+        }
+      ],
+      [
+        94.0,
+        {
+          "direction": "SW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        95.0,
+        {
+          "direction": "Left",
+          "mode": "Regular"
+        }
+      ],
+      [
+        96.0,
+        {
+          "direction": "NW",
+          "mode": "Regular"
+        }
+      ],
+      [
+        97.0,
+        {
+          "direction": "Up",
+          "mode": "Regular"
+        }
+      ],
+      [
+        98.0,
+        {
+          "direction": "NE",
+          "mode": "Regular"
+        }
+      ],
+      [
+        99.0,
+        {
+          "direction": "Right",
+          "mode": "Regular"
+        }
+      ],
+      [
+        100.0,
+        {
+          "direction": "SE",
+          "mode": "Regular"
+        }
+      ]
+    ]
+  },
+  "level_data": {
+    "hit_radius": 80.0,
+    "note_speed": 300.0
+  }
+}
