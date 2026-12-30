@@ -1,14 +1,12 @@
 use serde::{Deserialize, Serialize};
 use std::f32::consts::SQRT_2;
 use std::path::Path;
-use crate::LevelData;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Track {
     name: String,
     author: Option<String>,
     mapper: Option<String>,
-    bpm: f32,
     start_offset: f32,
     version: usize,
     audio_file: String,
@@ -21,7 +19,6 @@ impl Track {
         name: impl Into<String>,
         author: Option<impl Into<String>>,
         mapper: Option<impl Into<String>>,
-        bpm: f32,
         visual_offset: f32,
         version: usize,
         audio_file: impl Into<String>,
@@ -32,7 +29,6 @@ impl Track {
             name: name.into(),
             author: author.map(Into::into),
             mapper: mapper.map(Into::into),
-            bpm,
             start_offset: visual_offset,
             version,
             audio_file: audio_file.into(),
@@ -53,10 +49,6 @@ impl Track {
 
     pub fn get_audio_file(&self) -> &str {
         &self.audio_file
-    }
-
-    pub fn get_bpm(&self) -> f32 {
-        self.bpm
     }
 
     pub fn get_start_offset(&self) -> f32 {
@@ -118,6 +110,23 @@ impl NoteEvent {
             Direction::SE => (-1.0 / SQRT_2, -1.0 / SQRT_2),
             Direction::NW => (1.0 / SQRT_2, 1.0 / SQRT_2),
             Direction::SW => (1.0 / SQRT_2, -1.0 / SQRT_2),
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct LevelData {
+    pub hit_radius: f32,
+    pub note_speed: f32,
+    pub bpm: f32,
+}
+
+impl LevelData {
+    pub fn new(hit_radius: f32, note_speed: f32, bpm: f32) -> Self {
+        Self {
+            hit_radius,
+            note_speed,
+            bpm
         }
     }
 }
