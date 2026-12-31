@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::f32::consts::SQRT_2;
+use std::f32::consts::{PI, SQRT_2};
 use std::path::Path;
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -88,9 +88,25 @@ pub enum Direction {
     SW,
 }
 
-#[derive(Serialize, Deserialize, Debug, Copy, Clone)]
+impl Direction {
+    pub fn get_angle(&self) -> f32 {
+        match self {
+            Direction::Right => 0.0,
+            Direction::SE => 45.0,
+            Direction::Down => 90.0,
+            Direction::SW => 135.0,
+            Direction::Left => 180.0,
+            Direction::NW => -135.0,
+            Direction::Up => -90.0,
+            Direction::NE => -45.0,
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Copy, Clone, Eq, PartialEq)]
 pub enum NoteMode {
-    Regular,
+    Normal,
+    Red
 }
 
 #[derive(Serialize, Deserialize, Debug, Copy, Clone)]

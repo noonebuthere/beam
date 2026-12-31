@@ -1,10 +1,10 @@
 extern crate core;
 
-use crate::audio::{song_path, AudioHandler};
+use crate::audio::AudioHandler;
 use crate::calibration::process_calibration;
 use crate::consts::*;
 use crate::game::process_game;
-use crate::game_state::{GameState, Screen, DEFAULT_KEYMAP};
+use crate::game_state::{GameState, Screen, ShieldType, DEFAULT_KEYMAP};
 use crate::track::{Chart, Direction, LevelData, NoteEvent, NoteMode, Track};
 use macroquad::miniquad::conf::Platform;
 use macroquad::prelude::*;
@@ -12,12 +12,12 @@ use std::default::Default;
 
 mod audio;
 mod calibration;
+mod commonui;
 mod consts;
 mod game;
 mod game_state;
 mod keycode;
 mod track;
-mod commonui;
 
 const N: Option<String> = None;
 
@@ -57,31 +57,22 @@ async fn main() {
             _ => unreachable!(),
         };
         events.push((
-            (i + 1) as f32 / 2.0,
+            (i + 1) as f32 / 1.5,
             NoteEvent {
                 direction: d,
-                mode: NoteMode::Regular,
+                mode: if i % 3 == 0 { NoteMode::Red } else { NoteMode::Normal },
             },
         ));
     }
     let chart1 = Chart::new(events);
     let level_data1 = LevelData::new(80.0, 300.0, 120.0);
-    let track1 = Track::new(
-        "Intro",
-        N,
-        N,
-        5.0,
-        2,
-        "intro.ogg",
-        chart1,
-        level_data1,
-    );
+    let track1 = Track::new("Intro", N, N, 0.0, 2, "intro.ogg", chart1, level_data1);
 
-    // audio_handler.play_track(&track1).unwrap();
-    audio_handler.load_song(song_path("clicktrack.ogg")).unwrap();
+    audio_handler.play_track(&track1).unwrap();
+    // audio_handler.load_song(song_path("clicktrack.ogg")).unwrap();
     audio_handler.set_volume(0.0).unwrap();
     audio_handler.set_looping(true).unwrap();
-    
+
     let events = track1.get_map_events();
     let start_offset = track1.get_start_offset();
     let level_data = track1.get_level_data();
@@ -93,6 +84,9 @@ async fn main() {
         fade_out_frame_counter: 0,
         player_offset_time: 0.0,
         keymap: DEFAULT_KEYMAP,
+        player_shield_counter: 0,
+        player_shield_direction: Direction::Up,
+        player_shield_type: ShieldType::Normal,
     };
     loop {
         clear_background(BLACK);

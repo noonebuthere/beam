@@ -1,13 +1,14 @@
 use crate::audio::AudioHandler;
 use crate::consts::{
-    GRADIENT_INNER_RADIUS, GRADIENT_OUTER_RADIUS, HEIGHT, HIT_RADIUS_TOLERANCE, NOTE_RADIUS, WIDTH,
+    GRADIENT_INNER_RADIUS, GRADIENT_OUTER_RADIUS, HEIGHT, HIT_RADIUS_TOLERANCE, NOTE_RADIUS,
+    SHIELD_SURVIVAL_TIME, WIDTH,
 };
-use crate::game_state::GameState;
-use crate::track::NoteEvent;
+use crate::game_state::{GameState, ShieldType};
+use crate::track::{NoteEvent, NoteMode};
 use crate::LevelData;
 use macroquad::color::{GRAY, RED, WHITE};
-use macroquad::input::is_key_down;
-use macroquad::prelude::{draw_circle, draw_circle_lines, get_keys_down};
+use macroquad::prelude::{draw_circle, draw_circle_lines, MAGENTA, SKYBLUE};
+use macroquad::shapes::draw_arc;
 use std::f32::consts::PI;
 
 pub fn process_game(
@@ -29,6 +30,7 @@ pub fn process_game(
         // display score, etc
         todo!()
     } else if song_time >= 0.0 {
+        game_state.update_inputs();
         for i in game_state.elapsed_events_count..events.len() {
             let (hit_time, event) = &events[i];
             let move_dir = event.move_direction();
@@ -40,13 +42,18 @@ pub fn process_game(
                 continue;
             }
 
+            if let Some(dir) = game_state.keymap.get_pressed_direction() {
+                game_state.player_shield_direction = dir;
+                game_state.player_shield_counter = SHIELD_SURVIVAL_TIME;
+            }
+
             if distance <= level_data.hit_radius * (1.0 + HIT_RADIUS_TOLERANCE)
                 && distance >= level_data.hit_radius * (1.0 - HIT_RADIUS_TOLERANCE)
             {
-                if match game_state.keymap.get_required_input(&event.direction) {
-                    (a, None) => is_key_down(a) && get_keys_down().len() == 1,
-                    (a, Some(b)) => is_key_down(a) && is_key_down(b) && get_keys_down().len() == 2,
-                } {
+                if game_state.player_shield_counter > 0
+                    && game_state.player_shield_direction == event.direction
+                    && game_state.player_shield_type.can_destroy(&event.mode)
+                {
                     game_state.elapsed_events_count += 1;
                     continue;
                 }
@@ -58,7 +65,7 @@ pub fn process_game(
             );
 
             if is_note_near_screen(note_position) {
-                draw_note(distance, note_position);
+                draw_note(event.mode, distance, note_position);
             }
         }
     }
@@ -68,6 +75,29 @@ pub fn process_game(
         &mut game_state.damage_frame_counter,
         fade_out_progress,
         song_time,
+    );
+
+    if game_state.player_shield_counter > 0 {
+        game_state.player_shield_counter -= 1;
+        draw_player_shield(game_state, &level_data);
+    }
+}
+
+fn draw_player_shield(game_state: &mut GameState, level_data: &LevelData) {
+    let starting_angle = game_state.player_shield_direction.get_angle() - 22.5;
+    let color = match game_state.player_shield_type {
+        ShieldType::Normal => SKYBLUE,
+        ShieldType::Red => MAGENTA,
+    };
+    draw_arc(
+        WIDTH / 2.0,
+        HEIGHT / 2.0,
+        12,
+        level_data.hit_radius,
+        starting_angle,
+        7.0,
+        45.0,
+        color,
     );
 }
 
@@ -132,14 +162,18 @@ fn draw_player(
 //     );
 // }
 
-fn draw_note(distance: f32, note_position: (f32, f32)) {
+fn draw_note(mode: NoteMode, distance: f32, note_position: (f32, f32)) {
     let alpha = linear_to_alpha(distance, GRADIENT_INNER_RADIUS, GRADIENT_OUTER_RADIUS);
+    let note_color = match mode {
+        NoteMode::Normal => SKYBLUE,
+        NoteMode::Red => MAGENTA,
+    };
 
     draw_circle(
         note_position.0,
         note_position.1,
         NOTE_RADIUS,
-        WHITE.with_alpha(alpha),
+        note_color.with_alpha(alpha),
     );
 }
 
